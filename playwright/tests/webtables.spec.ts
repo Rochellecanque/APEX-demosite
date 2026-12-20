@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { WebTablesPage } from '../pages/WebTablesPage';
 
-// Edit Cierra's record and check that the new values are saved in the table.
+// Use the email to locate Cierra's existing row, then verify the edited values from the table.
 test('edit a web table record and verify saved values', async ({ page }) => {
   const tables = new WebTablesPage(page);
 

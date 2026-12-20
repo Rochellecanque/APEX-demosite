@@ -7,7 +7,7 @@ export class WebTablesPage {
     this.rows = page.getByRole('row');
   }
 
-  // Open the table and wait for the heading to appear.
+  // Wait for the table heading to appear before proceeding.
   async open(): Promise<void> {
     await this.page.goto('/webtables');
 
@@ -27,7 +27,7 @@ export class WebTablesPage {
       department: string;
     }
   ): Promise<void> {
-    // Find the row with the target email address.
+    // Email identifies the record even if its name or other editable fields change.
     const row = this.rows.filter({ hasText: email });
 
     await expect(row).toHaveCount(1);
@@ -35,7 +35,7 @@ export class WebTablesPage {
     // Open the edit form.
     await row.locator('[title="Edit"]').click();
 
-    // Wait for the edit form to display before filling it in.
+    // Wait for the form field before typing so the edit dialog is ready.
     await expect(this.page.locator('#firstName')).toBeVisible();
 
     // Update the record fields.
@@ -49,11 +49,11 @@ export class WebTablesPage {
     // Save changes.
     await this.page.locator('#submit').click();
 
-    // Confirm the form closed after saving.
+    // The form closing confirms the save action finished before the test reads the row.
     await expect(this.page.locator('#firstName')).toBeHidden();
   }
 
-  // Retrieve the saved values from the matching record.
+  // Find the record again by email to verify the values stored in the table.
   async getRecordValues(email: string): Promise<string[]> {
     const row = this.rows.filter({ hasText: email });
 
@@ -61,7 +61,7 @@ export class WebTablesPage {
 
     const cells = await row.getByRole('cell').allTextContents();
 
-    // Get the six record fields, excluding the Actions column.
+    // Ignore the final Actions cell because it contains buttons, not record data.
     return cells.slice(0, 6);
   }
 }

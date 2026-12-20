@@ -30,7 +30,7 @@ public class PracticeFormPage extends BasePage {
         driver.findElement(By.id("lastName")).sendKeys(last);
         driver.findElement(By.id("userEmail")).sendKeys(email);
 
-        // Select student's gender.
+        // Convert the readable gender name to the matching radio label used by the form.
         String genderId = switch (gender) {
             case "Male" -> "gender-radio-1";
             case "Female" -> "gender-radio-2";
@@ -47,13 +47,13 @@ public class PracticeFormPage extends BasePage {
         // Enter the student's mobile number.
         driver.findElement(By.id("userNumber")).sendKeys(mobile);
 
-        // Hide page elements that overlap the Submit button
+        // Hide the footer and ad banner so they don't block the Submit button.
         ((JavascriptExecutor) driver).executeScript(
             "document.querySelectorAll('footer, .fixedban').forEach(" +
             "element => element.style.display = 'none');"
         );
 
-        // Locate and scroll to Submit.
+        // Scroll to the Submit button before clicking it.
         WebElement submitButton = driver.findElement(By.id("submit"));
 
         ((JavascriptExecutor) driver).executeScript(
@@ -66,7 +66,7 @@ public class PracticeFormPage extends BasePage {
             ExpectedConditions.elementToBeClickable(submitButton)
         ).click();
 
-        // Wait and retrieve the confirmation modal.
+        // Return the modal text so the test can assert the submitted details.
         return wait.until(
             ExpectedConditions.visibilityOfElementLocated(
                 By.cssSelector(".modal-content")

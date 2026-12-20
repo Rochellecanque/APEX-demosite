@@ -19,24 +19,24 @@ export class PracticeFormPage {
 
   // Fill in and submit one student's details.
   async submitStudent(student: Student): Promise<string> {
-    // Match the selected gender to the radio button on the page.
+    // The form uses numbered radio buttons, so map the readable gender to its matching label.
     const genderRadio = {
       Male: 1,
       Female: 2,
       Other: 3,
     };
 
-    // Enter the student's name and email.
+    // Fill the text fields so each test can fill in a different student's details.
     await this.page.locator('#firstName').fill(student.firstName);
     await this.page.locator('#lastName').fill(student.lastName);
     await this.page.locator('#userEmail').fill(student.email);
 
-    // Select the gender.
+    // Click the label because the radio input itself is visually hidden on this page.
     await this.page
       .locator(`label[for="gender-radio-${genderRadio[student.gender]}"]`)
       .click();
 
-    // Enter the mobile number and submit the form.
+    // Submit after the required text fields have been filled.
     await this.page.locator('#userNumber').fill(student.mobile);
     await this.page.locator('#submit').click();
 

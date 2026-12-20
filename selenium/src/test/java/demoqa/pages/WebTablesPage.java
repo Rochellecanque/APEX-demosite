@@ -29,7 +29,7 @@ public class WebTablesPage extends BasePage {
             String salary,
             String department) {
 
-        // Locate the original record using its email.
+        // Email identifies the row even when other editable record values change.
         By rowLocator = By.xpath(
             "//tr[td[normalize-space()='%s']]".formatted(originalEmail)
         );
@@ -41,7 +41,7 @@ public class WebTablesPage extends BasePage {
         // Click Edit inside the matching row.
         row.findElement(By.cssSelector("[title='Edit']")).click();
 
-        // Wait for the edit form to appear before changing its fields.
+        // Wait until the edit form is ready before sending values to its fields.
         wait.until(
             ExpectedConditions.visibilityOfElementLocated(
                 By.id("firstName")
@@ -68,12 +68,12 @@ public class WebTablesPage extends BasePage {
             ExpectedConditions.elementToBeClickable(submitButton)
         ).click();
 
-        // Wait until the updated email appears in the table.
+        // Use the new email to locate the saved row after the edit.
         By updatedRowLocator = By.xpath(
             "//tr[td[normalize-space()='%s']]".formatted(updatedEmail)
         );
 
-        // Wait for the saved record to appear with its new email.
+        // Wait for the table to show the updated record before checking its values.
         wait.until(
             ExpectedConditions.visibilityOfElementLocated(updatedRowLocator)
         );
@@ -89,7 +89,7 @@ public class WebTablesPage extends BasePage {
             ExpectedConditions.visibilityOfElementLocated(rowLocator)
         );
 
-        // Get the six record fields, excluding the Actions column.
+        // Exclude the final Actions cell because it contains controls rather than record data.
         return row.findElements(By.cssSelector("td"))
             .stream()
             .limit(6)
@@ -98,7 +98,7 @@ public class WebTablesPage extends BasePage {
     }
 
     private void set(String id, String value) {
-        // Clear the old value before entering the replacement.
+        // Clear first so the new text replaces the value instead of being appended to it.
         WebElement field = driver.findElement(By.id(id));
         field.clear();
         field.sendKeys(value);

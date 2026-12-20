@@ -14,7 +14,8 @@ public abstract class BaseTest {
         // Set HEADLESS=true to run without opening a visible browser window.
         if (Boolean.parseBoolean(System.getenv().getOrDefault("HEADLESS", "false"))) options.addArguments("--headless=new");
         options.addArguments("--window-size=1440,1000", "--disable-notifications");
-        driver = new ChromeDriver(options); // Selenium Manager resolves the matching driver.
+        // Selenium Manager finds a compatible ChromeDriver, avoiding a manually configured path.
+        driver = new ChromeDriver(options);
     }
     @AfterEach
     void tearDown() { if (driver != null) driver.quit(); }

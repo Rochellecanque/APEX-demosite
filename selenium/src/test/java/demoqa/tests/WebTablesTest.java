@@ -11,7 +11,7 @@ class WebTablesTest extends BaseTest {
 
     @Test
     void editRecordAndVerifySavedValues() {
-        // Open the table and update Cierra's record.
+        // Start with Cierra's existing email so the page object can target the correct row.
         WebTablesPage page = new WebTablesPage(driver);
         page.open();
 
@@ -25,7 +25,7 @@ class WebTablesTest extends BaseTest {
             "QA Engineering"
         );
 
-        // Get the record again using the updated email address.
+        // Read the row back using its new email to confirm the edit was saved.
         List<String> actualValues = page.getRecordValues(
             "cierra@yahoo.com"
         );

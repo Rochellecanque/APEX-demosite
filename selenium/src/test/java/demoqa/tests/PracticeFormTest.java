@@ -8,7 +8,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 class PracticeFormTest extends BaseTest {
 
-    // Run the same form check once for each student listed below.
+    // Test the form with different student details and all supported genders.
     @ParameterizedTest(name = "Submit student {0} {1}")
     @CsvSource({
         "Ava, Santos, ava.santos@example.com, Female, 9123456789",
@@ -22,7 +22,7 @@ class PracticeFormTest extends BaseTest {
             String gender,
             String mobile) {
 
-        // Open the form and submit this student's details.
+        // Create a page object for this browser session and submit the test data.
         PracticeFormPage page = new PracticeFormPage(driver);
 
         page.open();
@@ -35,7 +35,7 @@ class PracticeFormTest extends BaseTest {
             mobile
         );
 
-        // Check that the confirmation modal displays the student's full name.
+        // Check the confirmation modal to make sure the form was submitted successfully.
         assertTrue(
             modal.contains(first + " " + last),
             "Student name should appear in confirmation modal"

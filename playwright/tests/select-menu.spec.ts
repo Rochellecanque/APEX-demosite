@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { SelectMenuPage } from '../pages/SelectMenuPage';
 
-// Check the selected values in each dropdown.
+// Test each dropdown type in one flow.
 test('select values from each Select Menu control type', async ({ page }) => {
   const menu = new SelectMenuPage(page);
 

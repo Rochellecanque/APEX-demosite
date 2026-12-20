@@ -12,7 +12,7 @@ class SelectMenuTest extends BaseTest {
 
     @Test
     void selectValueFromEachDropdownType() {
-        // Open the page and select the options from each dropdown.
+        // Test each dropdown type, then verify the selected values.
         SelectMenuPage page = new SelectMenuPage(driver);
 
         page.open();

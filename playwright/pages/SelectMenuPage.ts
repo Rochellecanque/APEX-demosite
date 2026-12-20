@@ -17,18 +17,18 @@ export class SelectMenuPage {
     colors: string[];
     cars: string[];
   }> {
-    // Select Purple from the Old Style Select dropdown.
+    // Use selectOption for this select instead of opening it like a custom menu.
     await this.page.locator('#oldSelectMenu').selectOption({ label: 'Purple' });
 
-    // Select Prof from the Title dropdown.
+    // The title control is a custom menu, so this opens it before choosing the visible option.
     await this.page.locator('#selectOne').click();
     await this.page.getByText('Prof.', { exact: true }).click();
 
-    // Select Group 1, option 1 from the Select Value dropdown.
+    // Open the grouped menu before selecting the option by its displayed text.
     await this.page.locator('#withOptGroup').click();
     await this.page.getByText('Group 1, option 1', { exact: true }).click();
 
-    // Select Green and Blue from the Multi Select dropdown.
+    // Select each custom multi-select value separately because choosing one closes the menu.
     const multiSelect = this.page.locator('#react-select-4-input');
 
     await multiSelect.click();
@@ -48,10 +48,10 @@ export class SelectMenuPage {
       exact: true
     }).click();
 
-    // Select two options from the Standard Multi Select dropdown.
+    // Multi-select controls accept several values in one selectOption call.
     await this.page.locator('#cars').selectOption(['saab', 'audi']);
 
-    // Retrieve the selected values.
+    // Return the visible selections so the test can verify every control from one result.
     return {
       oldSelect: await this.page.locator('#oldSelectMenu option:checked').innerText(),
       selectOne: await this.page.locator('#selectOne').innerText(),

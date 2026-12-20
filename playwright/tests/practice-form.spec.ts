@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { PracticeFormPage, type Student } from '../pages/PracticeFormPage';
 
-// Use three student details to check the form with different details.
+// Keep the data separate from the test so the same submission flow covers three students.
 const students: Student[] = [
   {
     firstName: 'Ava',
@@ -26,7 +26,7 @@ const students: Student[] = [
   },
 ];
 
-// Create a separate test for each student.
+// Give each student a separate test result, making a failure easy to identify.
 for (const student of students) {
   test(
     `submit practice form for ${student.firstName} ${student.lastName}`,

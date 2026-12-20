@@ -21,14 +21,14 @@ public class SelectMenuPage extends BasePage {
 
     public void chooseValues() {
 
-        // Select Yellow from the Old Style Select dropdown.
+       // Use Select to choose an option from the dropdown.
         Select oldSelect = new Select(
             driver.findElement(By.id("oldSelectMenu"))
         );
 
         oldSelect.selectByVisibleText("Yellow");
 
-        // Select Ms. from the Title dropdown.
+        // This custom dropdown needs a click to open it before its option can be selected.
         WebElement selectOne = driver.findElement(
             By.id("selectOne")
         );
@@ -48,21 +48,21 @@ public class SelectMenuPage extends BasePage {
 
         groupDropdown.click();
 
-        // Wait for the group options to be visible, then choose the selected option.
+        // Wait for the custom menu option to become clickable before selecting it.
         wait.until(
             ExpectedConditions.elementToBeClickable(
                 By.xpath("//*[normalize-space()='Group 1, option 2']")
             )
         ).click();
 
-        // Select Black and Red from the Multi Select dropdown.
+        // This custom multi-select closes after each choice, so reopen it for the second color.
         WebElement multiInput = driver.findElement(
             By.id("react-select-4-input")
         );
 
         multiInput.click();
 
-        // Wait for the multi-select options to be visible.
+        // Wait for the listbox after opening the custom control before looking for options.
         By multiListbox = By.id("react-select-4-listbox");
 
         wait.until(
@@ -123,7 +123,7 @@ public class SelectMenuPage extends BasePage {
 
     // Get selected values from the Multi Select dropdown.
     public List<String> getSelectedColors() {
-        // Find the dropdown that contains the selected color labels.
+        // Get the selected labels from this dropdown only.
         WebElement multiSelect = driver.findElement(
             By.xpath(
                 "//input[@id='react-select-4-input']" +
@@ -131,7 +131,7 @@ public class SelectMenuPage extends BasePage {
             )
         );
 
-        // The remove button labels include the selected color's name.
+        // Get the selected colors from the remove buttons' labels.
         return List.of(
             multiSelect.findElement(
                 By.cssSelector("[aria-label='Remove Black']")
@@ -142,13 +142,13 @@ public class SelectMenuPage extends BasePage {
         );
     }
 
-    // Get selected values from the standard multi-select.
+    // Get selected values from the multi-select.
     public List<String> getSelectedCars() {
         Select cars = new Select(
             driver.findElement(By.id("cars"))
         );
 
-        // Return the visible names of all selected cars.
+        // Read every selected option so the test can compare the complete selection.
         return cars.getAllSelectedOptions()
             .stream()
             .map(WebElement::getText)
