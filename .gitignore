@@ -1,0 +1,15 @@
+# Installed JavaScript dependencies
+playwright/node_modules/
+
+# Playwright run output and reports
+playwright/test-results/
+playwright/playwright-report/
+
+# Maven build output and test reports
+selenium/target/
+
+# Local debug screenshot
+playwright/webtables-debug.png
+
+# Stray root lockfile; dependencies are managed in playwright/
+/package-lock.json

@@ -1,0 +1,7 @@
+{
+  "name": "demoqa-playwright-assessment",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "test": "playwright test", "test:headed": "playwright test --headed" },
+  "devDependencies": { "@playwright/test": "^1.56.0", "typescript": "^5.9.0", "@types/node": "^22.15.0" }
+}
